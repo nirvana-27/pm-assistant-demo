@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>云动项目助手 · 演示</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand">
+    <img class="brand-logo" src="logo.png" alt="Yodosmart">
+    <div class="brand-text">
+      <strong>云动项目助手</strong>
+      <span>Yodosmart PM · v0.3</span>
+    </div>
+  </div>
+
+  <nav class="nav" id="nav">
+    <a href="#/dashboard" data-view="dashboard"><i>◧</i><span>工作台</span></a>
+    <a href="#/projects" data-view="projects"><i>▤</i><span>项目</span></a>
+    <a href="#/news" data-view="news"><i>◔</i><span>资讯</span></a>
+    <a href="#/report" data-view="report"><i>▣</i><span>报告</span></a>
+    <a href="#/settings" data-view="settings"><i>⚙</i><span>设置</span></a>
+  </nav>
+
+  <div class="sidebar-foot">
+    <div class="mask-toggle">
+      <label class="switch">
+        <input type="checkbox" id="maskToggle" checked>
+        <span class="slider"></span>
+      </label>
+      <div>
+        <strong>显示真名</strong>
+        <small>关掉只看代号</small>
+      </div>
+    </div>
+    <div class="sync" id="syncState"><span class="dot"></span> 已保存</div>
+  </div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div class="crumb" id="crumb">工作台</div>
+    <div class="topbar-actions">
+      <div class="search-wrap"><input class="search" id="globalSearch" placeholder="搜索项目 / 件号 / 人员…  (Ctrl+K)" autocomplete="off"><div class="search-recent hidden" id="searchRecent"></div></div>
+      <select class="cust-select" id="custSelect" title="按客户筛选"></select>
+    </div>
+  </header>
+  <div class="view" id="view"></div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal-backdrop hidden" id="modalBackdrop">
+  <div class="modal" id="modal">
+    <div class="modal-head">
+      <h3 id="modalTitle">编辑</h3>
+      <button class="icon-btn" id="modalClose">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+
+<div class="login-mask hidden" id="loginMask">
+  <div class="login-box">
+    <img class="login-logo" src="logo.png" alt="Yodosmart">
+    <h3>输入访问码</h3>
+    <p>局域网只读访问</p>
+    <input id="loginCode" maxlength="6" inputmode="numeric" placeholder="6 位数字" autocomplete="off">
+    <button class="btn primary" id="loginBtn" style="width:100%;margin-top:10px">进入</button>
+    <div class="login-err" id="loginErr"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="shim.js"></script>
+<script src="gate.js"></script>
+<script src="app.js"></script>
+
+<div class="demo-intro" id="demoIntro">
+  <div class="demo-card">
+    <img src="logo.png" class="demo-logo" alt="Yodosmart">
+    <h1>云动项目助手</h1>
+    <p class="demo-sub">本地优先的项目管理工作台 · 演示版</p>
+    <ul class="demo-points">
+      <li><b>Gate × 76 项交付物</b>　十个节点一屏看清齐套、逾期与风险</li>
+      <li><b>项目 / 零件号独立管理</b>　支持一键同步进度、问题与人员</li>
+      <li><b>问题台账</b>　时间、问题、方案、重要程度、是否解决，可导出 DFMA/PFMA</li>
+      <li><b>文本内容原地编辑</b>　基础信息、交付物状态、日期、责任人点哪改哪</li>
+      <li><b>可扩展</b>　周报月报模板、飞书推送、行业资讯、导入导出</li>
+    </ul>
+    <div class="demo-btns">
+      <button class="btn primary" onclick="demoEnter('dashboard')">进入演示</button>
+      <button class="btn ghost" onclick="demoEnter('project')">直接看项目看板</button>
+    </div>
+    <p class="demo-note">数据均为演示数据，可随意点击；改动只保存在你的浏览器，不会上传</p>
+  </div>
+</div>
+<div class="demo-badge">演示版 · 数据为示例</div>
+<script>
+  function demoEnter(view) {
+    var ov = document.getElementById('demoIntro');
+    if (ov) ov.style.display = 'none';
+    try { sessionStorage.setItem('yd_demo_intro', '1'); } catch (e) {}
+    if (view === 'project') location.hash = '#/project/P-DEMO';
+    else location.hash = '#/dashboard';
+  }
+  (function () {
+    try {
+      if (sessionStorage.getItem('yd_demo_intro') === '1') {
+        var ov = document.getElementById('demoIntro');
+        if (ov) ov.style.display = 'none';
+      }
+    } catch (e) {}
+  })();
+</script>
+
+</body>
+</html>
